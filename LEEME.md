@@ -84,3 +84,7 @@ Para reproducir la variante, la prueba **Variación** usa L-019 y las ofertas 21
    P01–P07 solo escriben en `frank_subasta_caso01_pruebas`. El script restaura sus datos iniciales entre escenarios y al terminar. Usa `SUBASTA_PRUEBAS_USUARIO` y `SUBASTA_PRUEBAS_CLAVE` si tu cuenta de pruebas difiere de root local. MySQLi consulta el esquema de aplicación con una cuenta de solo lectura.
 
 Consulta los [resultados de la ejecución](evidencias.md).
+
+## Entrega de la Actividad 04
+
+La carpeta de origen de esta entrega es `C:\laragon\www\Caso practico 1 - 15-12-2026`. Usa el nombre `Flores_Contreras_Franklin_Actividad04_Caso01.zip` al comprimirla. En el archivo comprimido deben estar `sql/03-resumen.sql`, `pruebas/consulta-mysqli.php`, los tres diagramas y `evidencias.md`. Adjunta el enlace Git correspondiente al Caso 01.

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Subasta interna de mobiliario</title>
     <link rel="stylesheet" href="estilos.css">
+    <?php if ($vista === 'acceso'): ?><script src="acceso.js" defer></script><?php endif ?>
 </head>
 <body>
 <header class="barra">
