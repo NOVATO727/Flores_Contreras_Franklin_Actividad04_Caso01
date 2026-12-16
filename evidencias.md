@@ -1,6 +1,6 @@
 # Evidencias de ejecución
 
-Pruebas ejecutadas el 15/12/2026 con PHP 8.3 y MySQL 8.4. Los casos de la tabla usan el código del commit `ec76ef81bce5f6e81533175f557d5f88c0935f5d` y la base aislada `frank_subasta_caso01_pruebas`. Cada fila parte de los datos de `sql/02-datos.sql`. Los pasos dentro de cada fila conservan su continuidad.
+Pruebas ejecutadas con PHP 8.3 y MySQL 8.4. La primera ejecución usó el commit `ec76ef8`. Se repitieron P01–P07, la variación del desempate y las comprobaciones de corte, filtros y MySQLi con el commit `0211ef49ed73b373258d275e0766c9a9ecb25ace`. Todas pasaron. Cada escenario parte de `sql/02-datos.sql` en la base aislada `frank_subasta_caso01_pruebas`.
 
 | Prueba y requisito | Cuenta y datos iniciales | Pasos con reloj de Lima | Resultado esperado | Resultado real y estado de MySQL |
 |---|---|---|---|---|
@@ -26,6 +26,10 @@ En la base de pruebas, el script crea un disparador `BEFORE INSERT ON movimiento
 - Se aceptaron 8000 céntimos un microsegundo antes del cierre. Se rechazaron 7999 céntimos y un intento de cerrar antes de las 10:00.
 - El script MySQLi de solo lectura consultó L-007 en el esquema de la aplicación. Devolvió Norte, Abierto, base de 8000 céntimos y cierre a las 10:00 de la fecha ficticia.
 
-## Uso de IA
+## Revisión de los diagramas
 
-La IA sugirió bloquear la misma fila de lote para el registro de ofertas y el cierre, y leer la hora tras el bloqueo. Se ajustó el servicio para centralizar esa relectura y conservar la comparación estricta. P02 y la prueba del microsegundo anterior confirmaron los dos lados del corte. P07 comprobó que el bloque de reversión protege incluso las escrituras que ya se habían hecho.
+Se revisaron visualmente los tres diagramas renderizados. El de casos de uso identifica quién puede cerrar, el de secuencia muestra la confirmación y la reversión, y el de clases representa el límite de una adjudicación por lote.
+
+## Sugerencia revisada durante el desarrollo
+
+Una herramienta de inteligencia artificial propuso bloquear la misma fila al ofertar y al cerrar. El servicio aplica ese bloqueo y consulta la hora después de obtenerlo. P02 confirmó el rechazo a la hora exacta y la prueba anterior al corte confirmó la aceptación un microsegundo antes. P07 verificó que, si falla el registro del movimiento, se revierten también las escrituras previas.

@@ -10,10 +10,9 @@ Los postores ofertan en su sede. El subastador administra y resuelve lotes de su
 
 Requisitos del caso. PHP 8.2 o posterior con PDO MySQL, MySQLi y mbstring, MySQL 8.4 y Composer. El backend usa PHP nativo. Composer genera la carga automática de clases.
 
-1. Inicia **MySQL** en Laragon. Abre PowerShell en la carpeta del proyecto y ejecuta:
+1. Inicia **MySQL** en Laragon. Abre PowerShell en la carpeta que contiene `composer.json` y ejecuta:
 
    ```powershell
-   cd "C:\laragon\www\Caso practico 1 - 15-12-2026"
    composer install
    & "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -h 127.0.0.1 -u root -p
    ```
@@ -87,4 +86,4 @@ Consulta los [resultados de la ejecución](evidencias.md).
 
 ## Entrega de la Actividad 04
 
-La carpeta de origen de esta entrega es `C:\laragon\www\Caso practico 1 - 15-12-2026`. Usa el nombre `Flores_Contreras_Franklin_Actividad04_Caso01.zip` al comprimirla. En el archivo comprimido deben estar `sql/03-resumen.sql`, `pruebas/consulta-mysqli.php`, los tres diagramas y `evidencias.md`. Adjunta el enlace Git correspondiente al Caso 01.
+El archivo de entrega es `Flores_Contreras_Franklin_Actividad04_Caso01.zip`. Incluye `sql/03-resumen.sql`, `pruebas/consulta-mysqli.php`, los tres diagramas y `evidencias.md`. El enlace al repositorio se entrega en un archivo de texto aparte.
