@@ -1,10 +1,10 @@
 <section class="introduccion">
     <h1>Subasta interna<br>de mobiliario</h1>
-    <p>Consulta los lotes de tu sede, registra ofertas y revisa el resultado al cierre.</p>
+    <p>Revisa qué muebles se subastan en tu sede y cuándo vence el plazo para ofertar.</p>
     <dl class="procesos">
-        <div><dt>Postor</dt><dd>Consulta tus lotes y ofertas.</dd></div>
-        <div><dt>Subastador</dt><dd>Administra los lotes de tu sede.</dd></div>
-        <div><dt>Auditoría</dt><dd>Consulta y exporta el resumen.</dd></div>
+        <div><dt>Postor</dt><dd>Envía una oferta y consulta el resultado.</dd></div>
+        <div><dt>Subastador</dt><dd>Crea lotes y registra el cierre cuando vence el plazo.</dd></div>
+        <div><dt>Auditoría</dt><dd>Revisa las adjudicaciones por sede y descarga el resumen.</dd></div>
     </dl>
 </section>
 <section class="panel panel-acceso">

@@ -27,6 +27,7 @@ a:hover { text-decoration-thickness: 2px; }
 .navegador nav a { color: #f2f8fc; }
 .navegador nav a[aria-current] { text-decoration-color: var(--acento); }
 .cuenta { display: flex; align-items: center; gap: .8rem; margin-left: auto; }
+.cuenta small { color: #cedbe7; }
 main { padding-block: 42px 60px; }
 .encabezado { display: flex; align-items: end; justify-content: space-between; gap: .8rem 1.2rem; flex-wrap: wrap; margin-bottom: 1.45rem; }
 .encabezado p { color: var(--suave); margin-block: .42rem; }
@@ -67,6 +68,7 @@ small { display: block; font-size: .85rem; color: var(--suave); }
 .adjudicado { background: #d6eee1; color: #12543d; }
 .desierto { background: #f6ead4; color: #60461f; }
 .anulado { background: #f6e3e6; color: #7c2636; }
+.plazo-vencido { margin-top: .25rem; color: #60461f; white-space: nowrap; }
 .importe { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .reloj { padding: .6rem .85rem; margin-bottom: 1rem; background: #f8edd1; border-left: 4px solid #bc8a36; }
 .reloj time { font-weight: 670; }
@@ -79,6 +81,7 @@ small { display: block; font-size: .85rem; color: var(--suave); }
 .ficha dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .historial { margin: 0; padding-left: 1.25rem; }
 .historial li + li { margin-top: .65rem; }
+.historial .estado { margin-left: .25rem; }
 .formulario-lote { max-width: 33rem; }
 .filtros { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem; margin-bottom: 1rem; }
 .filtros label { min-width: 11rem; }

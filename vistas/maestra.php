@@ -12,6 +12,10 @@
     <div class="contenedor navegador">
         <a class="marca" href="./">Subasta interna <span>Mobiliario</span></a>
         <?php if (isset($cuenta)): ?>
+            <?php
+            $nombresRol = ['postor' => 'Postor', 'subastador' => 'Subastador', 'auditoria' => 'Auditoría'];
+            $rolesCuenta = array_unique(array_column($cuenta['alcances'], 'rol'));
+            ?>
             <nav aria-label="Navegación principal">
                 <a href="./" <?= $vista === 'lotes' ? 'aria-current="page"' : '' ?>>Lotes</a>
                 <?php if (in_array('auditoria', array_column($cuenta['alcances'], 'rol'), true)): ?>
@@ -19,9 +23,12 @@
                 <?php endif ?>
             </nav>
             <div class="cuenta">
-                <span><?= escapar($cuenta['nombre']) ?></span>
+                <div>
+                    <span><?= escapar($cuenta['nombre']) ?></span>
+                    <small><?= escapar(implode(' · ', array_map(static fn(string $rol): string => $nombresRol[$rol], $rolesCuenta))) ?></small>
+                </div>
                 <form method="post"><input type="hidden" name="token" value="<?= escapar($_SESSION['token']) ?>">
-                    <button class="boton secundario" name="accion" value="salir">Salir</button>
+                    <button class="boton secundario" name="accion" value="salir">Cerrar sesión</button>
                 </form>
             </div>
         <?php endif ?>

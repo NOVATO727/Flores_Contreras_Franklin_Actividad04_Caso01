@@ -75,8 +75,10 @@
         <section class="panel interior">
             <h2>Historial de estados</h2>
             <?php if ($historial === []): ?><p>Aún no hay movimientos.</p><?php else: ?>
+                <?php $accionesHistorial = ['crear' => 'Lote creado', 'cerrar' => 'Lote cerrado', 'anular' => 'Adjudicación anulada']; ?>
                 <ol class="historial"><?php foreach ($historial as $evento): ?>
-                    <li><strong><?= escapar(ucfirst($evento['accion'])) ?> · <?= escapar($evento['estado_nuevo']) ?></strong>
+                    <li><strong><?= escapar($accionesHistorial[$evento['accion']]) ?></strong>
+                        <span class="estado <?= escapar(strtolower($evento['estado_nuevo'])) ?>"><?= escapar($evento['estado_nuevo']) ?></span>
                         <small><?= escapar($evento['actor']) ?> · <?= escapar(fechaVisible($evento['registrado_en'])) ?></small>
                         <?php if ($evento['motivo'] !== null && $veTodas): ?><p><?= escapar($evento['motivo']) ?></p><?php endif ?>
                     </li>
