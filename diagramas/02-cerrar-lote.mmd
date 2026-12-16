@@ -1,0 +1,53 @@
+sequenceDiagram
+    actor S as Subastador
+    participant C as Controlador PHP
+    participant V as ServicioCaso
+    participant R as RepositorioPDO
+    participant M as MySQL
+    S->>C: POST cerrar con id y token
+    C->>C: Validar sesión, token e id
+    alt Sin sesión
+        C-->>S: 303 al acceso
+    else Entrada inválida
+        C-->>S: 403 (token) o 422 (id)
+    else Petición válida
+        C->>V: cerrar(cuenta, id)
+        V->>R: buscar(id)
+        R->>M: SELECT parametrizado
+        M-->>R: Lote y sede o ausencia
+        R-->>V: Lote
+        V->>V: Autorizar subastador de la sede
+        alt Sin permiso o no existe
+            V-->>C: Error 403 o 404
+            C-->>S: Mostrar rechazo
+        else Tiene permiso
+            V->>R: iniciar y bloquear lote
+            R->>M: BEGIN y SELECT FOR UPDATE
+            M-->>V: Lote bloqueado y actualizado
+            V->>V: Revalidar rol, sede, estado y hora
+            alt Antes del cierre o cerrado
+                V->>R: revertir
+                R->>M: ROLLBACK
+                V-->>C: Error 409
+                C-->>S: Mostrar conflicto
+            else Puede cerrar
+                V->>R: Buscar oferta ganadora
+                R->>M: ORDER BY importe DESC, hora ASC, id ASC
+                M-->>V: Oferta o ninguna
+                V->>R: Insertar adjudicación si hay oferta, actualizar lote e insertar movimiento
+                R->>M: INSERT, UPDATE e INSERT
+                alt Falla una escritura
+                    M-->>R: Error de persistencia
+                    V->>R: revertir
+                    R->>M: ROLLBACK
+                    V-->>C: Error de persistencia
+                    C-->>S: HTTP 500 controlado
+                else Escrituras correctas
+                    V->>R: confirmar
+                    R->>M: COMMIT
+                    V-->>C: Estado confirmado
+                    C-->>S: 303 a GET del detalle
+                end
+            end
+        end
+    end

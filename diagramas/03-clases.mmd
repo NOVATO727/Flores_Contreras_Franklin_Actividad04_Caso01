@@ -1,0 +1,88 @@
+classDiagram
+    direction TB
+    class Controlador {
+        +atender()
+        -procesarPost()
+        -mostrarDetalle()
+    }
+    class ServicioCaso {
+        +ofertar()
+        +cerrar()
+        +anular()
+        +autorizar()
+        +resumen()
+        -transaccion()
+    }
+    class RepositorioCaso {
+        <<interface>>
+        +buscar()
+        +adjudicar()
+        +movimiento()
+        +resumen()
+        +iniciar()
+        +confirmar()
+        +revertir()
+    }
+    class RepositorioPDO
+    class Reloj {
+        +ahora() string
+    }
+    class ReporteCaso {
+        <<abstract>>
+        +render(filas)*
+    }
+    class ReporteVista
+    class ReporteCsv
+    namespace RegistrosMySQL {
+        class Sede {
+            id
+            nombre
+        }
+        class Cuenta {
+            id
+            usuario
+        }
+        class Alcance {
+            cuenta_id
+            sede_id
+            rol
+        }
+        class Lote {
+            id
+            base_centimos
+            cierra_en
+            estado
+        }
+        class Oferta {
+            id
+            importe_centimos
+            recibida_en
+        }
+        class Adjudicacion {
+            lote_id PK
+            oferta_ganadora_id FK
+        }
+        class Movimiento {
+            actor_id
+            accion
+            registrado_en
+            motivo
+        }
+    }
+    Controlador --> ServicioCaso
+    Controlador --> ReporteCaso
+    ServicioCaso --> RepositorioCaso
+    ServicioCaso --> Reloj
+    RepositorioCaso <|.. RepositorioPDO
+    RepositorioPDO ..> Lote : persiste
+    ReporteCaso <|-- ReporteVista
+    ReporteCaso <|-- ReporteCsv
+    Sede "1" -- "0..*" Lote
+    Sede "1" -- "0..*" Alcance
+    Cuenta "1" -- "0..*" Alcance
+    Cuenta "1" -- "0..*" Oferta
+    Cuenta "1" -- "0..*" Movimiento
+    Lote "1" -- "0..*" Oferta
+    Lote "1" -- "0..*" Movimiento
+    Lote "1" -- "0..1" Adjudicacion
+    Oferta "1" -- "0..1" Adjudicacion

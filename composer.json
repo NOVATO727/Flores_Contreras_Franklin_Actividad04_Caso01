@@ -1,0 +1,16 @@
+{
+    "name": "franklin/subasta-interna",
+    "description": "Actividad 04, Caso 01: subasta interna de mobiliario",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mysqli": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "classmap": ["src/"],
+        "files": ["src/funciones.php"]
+    }
+}

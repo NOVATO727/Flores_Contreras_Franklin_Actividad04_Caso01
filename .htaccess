@@ -1,0 +1,4 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?:config|src|sql|pruebas|vistas|vendor|diagramas|\.git)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:composer\.(?:json|lock)|LEEME\.md|evidencias\.md)$ - [F,L,NC]
