@@ -86,4 +86,4 @@ Consulta los [resultados de la ejecución](evidencias.md).
 
 ## Entrega de la Actividad 04
 
-El archivo de entrega es `Flores_Contreras_Franklin_Actividad04_Caso01.zip`. Incluye `sql/03-resumen.sql`, `pruebas/consulta-mysqli.php`, los tres diagramas y `evidencias.md`. El enlace al repositorio se entrega en un archivo de texto aparte.
+El archivo de entrega es `Flores_Contreras_Franklin_Actividad04_Caso01.zip`. Incluye `sql/03-resumen.sql`, `pruebas/consulta-mysqli.php`, los tres diagramas, `evidencias.md` y `Enlace_GitHub.txt` con el enlace al repositorio.
