@@ -26,6 +26,10 @@ En la base de pruebas, el script crea un disparador `BEFORE INSERT ON movimiento
 - Se aceptaron 8000 céntimos un microsegundo antes del cierre. Se rechazaron 7999 céntimos y un intento de cerrar antes de las 10:00.
 - El script MySQLi de solo lectura consultó L-007 en el esquema de la aplicación. Devolvió Norte, Abierto, base de 8000 céntimos y cierre a las 10:00 de la fecha ficticia.
 
+## Instalación desde cero
+
+Se exportó el commit `1af102d80ada277a8fb97a2ebb34a5d6e6f2d8d8` a una carpeta vacía y se inició MySQL 8.4 en una instancia temporal. Composer validó el manifiesto y generó la carga automática a partir del archivo de bloqueo. Los instaladores crearon la base de aplicación y la de pruebas. P01–P07, la variante del desempate, el borde anterior al cierre y los filtros de Auditoría volvieron a pasar. La consulta MySQLi devolvió el lote de la semilla. Desde la web se inició sesión como `subastador_norte`, se cerró L-007 y la página confirmó la oferta #11 como ganadora.
+
 ## Revisión de los diagramas
 
 Se revisaron visualmente los tres diagramas renderizados. El de casos de uso identifica quién puede cerrar, el de secuencia muestra la confirmación y la reversión, y el de clases representa el límite de una adjudicación por lote.
